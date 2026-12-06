@@ -5,6 +5,8 @@
 <p align="center"><strong>Turn one complex goal into a live, durable, validated agent swarm.</strong></p>
 <p align="center">Plan · Delegate · Execute · Validate · Synthesize</p>
 
+<p align="center"><em>Vyuha AI is built on <a href="https://github.com/mightbeanshuu/murmur">Murmur</a>, an agent-swarm orchestrator I co-developed with Anshu Aman.</em></p>
+
 <p align="center">
   <a href="https://github.com/canonsoda/vyuha-ai/actions/workflows/ci.yml"><img src="https://github.com/canonsoda/vyuha-ai/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT License" /></a>
