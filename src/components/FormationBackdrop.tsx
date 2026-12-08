@@ -19,11 +19,11 @@ const EDGES: [number, number][] = [
 ];
 
 const FORMATIONS = [
-  { x: 600, y: 180, s: 70, delay: "0s" },
-  { x: 250, y: 420, s: 44, delay: "-4s" },
-  { x: 960, y: 470, s: 52, delay: "-8s" },
-  { x: 430, y: 640, s: 30, delay: "-2s" },
-  { x: 820, y: 120, s: 26, delay: "-6s" },
+  { x: 130, y: 120, s: 46, delay: "0s" },
+  { x: 1080, y: 170, s: 54, delay: "-4s" },
+  { x: 170, y: 600, s: 38, delay: "-8s" },
+  { x: 1030, y: 590, s: 42, delay: "-2s" },
+  { x: 600, y: 700, s: 24, delay: "-6s" },
 ];
 
 export function FormationBackdrop() {
@@ -50,7 +50,7 @@ export function FormationBackdrop() {
                   x2={pts[b][0]}
                   y2={pts[b][1]}
                   stroke="#f59e0b"
-                  strokeOpacity="0.28"
+                  strokeOpacity="0.22"
                   strokeWidth={Math.max(1, f.s / 30)}
                 />
               ))}
@@ -62,7 +62,7 @@ export function FormationBackdrop() {
                   cy={cy}
                   r={(i === 0 ? 0.16 : 0.12) * f.s}
                   fill={i === 0 ? "#f59e0b" : "#38bdf8"}
-                  fillOpacity={i === 0 ? 0.9 : 0.55}
+                  fillOpacity={i === 0 ? 0.7 : 0.45}
                 />
               ))}
             </g>
