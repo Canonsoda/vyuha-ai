@@ -32,16 +32,14 @@
 
 .vyuha-auth-video .vyuha-relay-media::after {
   background:
-    linear-gradient(90deg, rgb(8 7 13 / 14%), rgb(8 7 13 / 42%) 82%, rgb(8 7 13 / 88%)),
-    linear-gradient(180deg, rgb(8 7 13 / 24%), rgb(8 7 13 / 58%)),
-    radial-gradient(circle at 48% 58%, transparent 8%, rgb(8 7 13 / 36%) 76%);
+    linear-gradient(90deg, rgb(11 16 32 / 14%), rgb(11 16 32 / 42%) 82%, rgb(11 16 32 / 88%)),
+    linear-gradient(180deg, rgb(11 16 32 / 24%), rgb(11 16 32 / 58%)),
+    radial-gradient(circle at 48% 58%, transparent 8%, rgb(11 16 32 / 36%) 76%);
 }
 
-.vyuha-auth-video .vyuha-relay-media video {
-  opacity: 0.5;
-  filter: saturate(76%) contrast(108%);
+.vyuha-auth-video .vyuha-formation {
+  opacity: 0.85;
   mask-image: none;
-  object-position: center;
 }
 
 .vyuha-auth-showcase-top {
@@ -149,7 +147,7 @@
   align-items: center;
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
-  background: rgb(16 14 25 / 88%);
+  background: rgb(18 26 51 / 88%);
   color: var(--accent);
   padding: 12px;
 }
@@ -211,7 +209,7 @@
   justify-content: center;
   flex-direction: column;
   padding: clamp(24px, 5vw, 72px);
-  background: rgb(9 8 14 / 48%);
+  background: rgb(11 16 32 / 48%);
 }
 
 .vyuha-auth-entry::before {
@@ -219,7 +217,7 @@
   width: min(70vw, 500px);
   height: min(70vw, 500px);
   border-radius: 50%;
-  background: rgb(91 60 174 / 13%);
+  background: rgb(37 99 235 / 13%);
   content: "";
   filter: blur(80px);
   pointer-events: none;
@@ -230,7 +228,7 @@
   width: min(100%, 440px);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
-  background: rgb(16 14 25 / 88%);
+  background: rgb(18 26 51 / 88%);
   padding: clamp(22px, 3vw, 32px);
 }
 
@@ -364,7 +362,7 @@
   width: min(100%, 440px);
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
-  background: rgb(6 6 11 / 82%);
+  background: rgb(7 10 22 / 82%);
   margin-top: 18px;
   overflow: hidden;
 }

@@ -57,11 +57,11 @@ export type SwarmEvent =
   | { kind: "error"; message: string; agentId?: string };
 
 export const AGENT_META: Record<AgentType, { label: string; color: string }> = {
-  planner: { label: "Planner", color: "#a78bfa" },
+  planner: { label: "Planner", color: "#f59e0b" },
   researcher: { label: "Researcher", color: "#38bdf8" },
   analyst: { label: "Analyst", color: "#34d399" },
-  writer: { label: "Writer", color: "#fbbf24" },
+  writer: { label: "Writer", color: "#a3e635" },
   coder: { label: "Coder", color: "#f472b6" },
   validator: { label: "Validator", color: "#fb7185" },
-  synthesizer: { label: "Synthesizer", color: "#c084fc" },
+  synthesizer: { label: "Synthesizer", color: "#fb923c" },
 };

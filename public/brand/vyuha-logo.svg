@@ -1,13 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 96" role="img" aria-labelledby="title desc">
   <title id="title">Vyuha AI</title>
-  <desc id="desc">Vyuha AI agent swarm orchestrator logo.</desc>
-  <g transform="translate(8 8)">
-    <rect x="2" y="2" width="76" height="76" rx="20" fill="#12101f"/>
-    <rect x="2.5" y="2.5" width="75" height="75" rx="19.5" fill="none" stroke="#a78bfa" stroke-opacity=".34"/>
-    <path d="M15 55 27 24l13 31 13-31 12 31" fill="none" stroke="#a78bfa" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
-    <circle cx="15" cy="55" r="3.8" fill="#67e8f9"/><circle cx="27" cy="24" r="3.8" fill="#c4b5fd"/>
-    <circle cx="40" cy="55" r="3.8" fill="#67e8f9"/><circle cx="53" cy="24" r="3.8" fill="#c4b5fd"/>
-    <circle cx="65" cy="55" r="3.8" fill="#67e8f9"/>
+  <desc id="desc">Vyuha AI logo: an arrowhead formation of agents beside the wordmark.</desc>
+  <g transform="translate(10 10) scale(1.19)">
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#121a33"/>
+  <rect x="2.5" y="2.5" width="59" height="59" rx="13.5" fill="none" stroke="#f59e0b" stroke-opacity=".35"/>
+  <g stroke="#f59e0b" stroke-opacity=".6" stroke-width="2.5" stroke-linecap="round">
+    <line x1="32" y1="14" x2="21" y2="29"/><line x1="32" y1="14" x2="43" y2="29"/>
+    <line x1="21" y1="29" x2="12" y2="46"/><line x1="21" y1="29" x2="32" y2="46"/>
+    <line x1="43" y1="29" x2="32" y2="46"/><line x1="43" y1="29" x2="52" y2="46"/>
   </g>
-  <text x="108" y="60" fill="#f4f1ff" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="48" font-weight="720" letter-spacing="-1.5">Vyuha AI</text>
+  <g fill="#38bdf8">
+    <circle cx="21" cy="29" r="4.2"/><circle cx="43" cy="29" r="4.2"/>
+    <circle cx="12" cy="46" r="4.2"/><circle cx="32" cy="46" r="4.2"/><circle cx="52" cy="46" r="4.2"/>
+  </g>
+  <circle cx="32" cy="14" r="5.4" fill="#f59e0b"/>
+  </g>
+  <text x="104" y="62" fill="#f5f7ff" font-family="Space Grotesk, Inter, ui-sans-serif, system-ui, sans-serif" font-size="46" font-weight="700" letter-spacing="-1.2">Vyuha AI</text>
 </svg>

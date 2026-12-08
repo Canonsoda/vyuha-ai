@@ -10,21 +10,38 @@
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(180deg, rgb(8 7 13 / 28%), rgb(8 7 13 / 58%)),
-    radial-gradient(circle at 50% 45%, transparent 18%, rgb(8 7 13 / 48%) 72%);
+    linear-gradient(180deg, rgb(11 16 32 / 20%), rgb(11 16 32 / 55%)),
+    radial-gradient(circle at 50% 45%, transparent 22%, rgb(11 16 32 / 45%) 74%);
   content: "";
 }
 
-.vyuha-relay-media video {
+.vyuha-formation {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  opacity: 0.76;
-  filter: saturate(88%);
-  mask-image: radial-gradient(ellipse at center, black 20%, rgb(0 0 0 / 72%) 56%, transparent 92%);
+  mask-image: radial-gradient(ellipse at center, black 30%, rgb(0 0 0 / 70%) 60%, transparent 95%);
+}
+
+.vyuha-formation-unit {
+  animation: vyuha-formation-drift 14s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.vyuha-formation-lead {
+  animation: vyuha-formation-pulse 3.2s ease-in-out infinite;
+}
+
+@keyframes vyuha-formation-drift {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(14px, -10px); }
+}
+
+@keyframes vyuha-formation-pulse {
+  0%, 100% { fill-opacity: 0.9; }
+  50% { fill-opacity: 0.45; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .vyuha-relay-media video { display: none; }
-  .vyuha-relay-media { background: url("/media/vyuha-relay-poster.jpg") center / cover no-repeat; }
+  .vyuha-formation-unit,
+  .vyuha-formation-lead { animation: none; }
 }

@@ -2,7 +2,7 @@ import { redirect } from "next/navigation";
 import { headers } from "next/headers";
 import { AuthForm } from "@/components/AuthForm";
 import { AuthSwarmGraph } from "@/components/AuthSwarmGraph";
-import { AmbientRelayVideo } from "@/components/AmbientRelayVideo";
+import { FormationBackdrop } from "@/components/FormationBackdrop";
 import { auth } from "@/lib/auth";
 import { VyuhaBrand } from "@/components/ui/Brand";
 import {
@@ -27,7 +27,7 @@ export default async function SignInPage() {
     <main className="vyuha-auth-page">
       <section className="vyuha-auth-showcase" aria-labelledby="vyuha-auth-title">
         <div className="vyuha-auth-video" aria-hidden="true">
-          <AmbientRelayVideo />
+          <FormationBackdrop />
         </div>
         <div className="vyuha-auth-showcase-top">
           <VyuhaBrand tagline="Live agent swarm orchestration" />

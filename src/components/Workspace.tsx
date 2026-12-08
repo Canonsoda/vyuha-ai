@@ -5,7 +5,7 @@ import { listRuns, seedOnce, type SavedRun } from "@/lib/history";
 import { SAMPLE_RUN } from "@/lib/sampleRun";
 import { useSwarm } from "@/lib/store";
 import { GoalBar } from "./GoalBar";
-import { AmbientRelayVideo } from "./AmbientRelayVideo";
+import { FormationBackdrop } from "./FormationBackdrop";
 import { QuickChat } from "./QuickChat";
 import { RecentRuns } from "./RecentRuns";
 import { SidePanel } from "./SidePanel";
@@ -77,7 +77,7 @@ export function Workspace({ userName }: WorkspaceProps) {
   return (
     <section className="vyuha-onboarding" aria-labelledby="vyuha-welcome-title">
       <div className="vyuha-onboarding-media" aria-hidden="true">
-        <AmbientRelayVideo />
+        <FormationBackdrop />
       </div>
       <div className="vyuha-onboarding-scrim" aria-hidden="true" />
       <div className="vyuha-onboarding-content">

@@ -73,7 +73,7 @@
 }
 
 .vyuha-deliverable-dialog::backdrop {
-  background: rgb(4 3 8 / 80%);
+  background: rgb(5 8 18 / 80%);
   backdrop-filter: blur(12px);
 }
 
@@ -83,7 +83,7 @@
   min-height: 0;
   flex-direction: column;
   background:
-    radial-gradient(720px 320px at 50% -20%, rgb(91 60 174 / 15%), transparent 72%),
+    radial-gradient(720px 320px at 50% -20%, rgb(37 99 235 / 15%), transparent 72%),
     var(--canvas);
 }
 
@@ -95,7 +95,7 @@
   justify-content: space-between;
   gap: 20px;
   border-bottom: 1px solid var(--line);
-  background: rgb(16 14 25 / 92%);
+  background: rgb(18 26 51 / 92%);
   padding: 10px 16px;
 }
 
@@ -286,7 +286,7 @@
 @media print {
   @page { size: A4; margin: 16mm; }
 
-  body { overflow: visible !important; background: #f6f3ff !important; }
+  body { overflow: visible !important; background: #f5f7ff !important; }
   body * { visibility: hidden !important; }
   .vyuha-deliverable-dialog,
   .vyuha-deliverable-dialog * { visibility: visible !important; }
@@ -297,10 +297,10 @@
     height: auto !important;
     overflow: visible !important;
     border: 0 !important;
-    background: #f6f3ff !important;
-    color: #171322 !important;
+    background: #f5f7ff !important;
+    color: #18223f !important;
   }
-  .vyuha-deliverable-reader { height: auto !important; background: #f6f3ff !important; }
+  .vyuha-deliverable-reader { height: auto !important; background: #f5f7ff !important; }
   .vyuha-deliverable-reader-head { display: none !important; }
   .vyuha-deliverable-reader-scroll { overflow: visible !important; padding: 0 !important; }
   .vyuha-deliverable-document { width: 100% !important; }
@@ -308,11 +308,11 @@
   .vyuha-deliverable-reader .vyuha-md strong,
   .vyuha-deliverable-reader .vyuha-md h1,
   .vyuha-deliverable-reader .vyuha-md h2,
-  .vyuha-deliverable-reader .vyuha-md h3 { color: #171322 !important; }
+  .vyuha-deliverable-reader .vyuha-md h3 { color: #18223f !important; }
   .vyuha-deliverable-reader .vyuha-md table { display: table; overflow: visible; }
-  .vyuha-deliverable-reader .vyuha-md th { background: #e1dbea !important; }
+  .vyuha-deliverable-reader .vyuha-md th { background: #dde3f2 !important; }
   .vyuha-deliverable-reader .vyuha-md th,
-  .vyuha-deliverable-reader .vyuha-md td { min-width: 0; border-color: #aaa1b9 !important; }
+  .vyuha-deliverable-reader .vyuha-md td { min-width: 0; border-color: #a3adc8 !important; }
 }
 
 @media (prefers-reduced-motion: reduce) {

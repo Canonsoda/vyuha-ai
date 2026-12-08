@@ -5,7 +5,7 @@
   gap: 6px;
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
-  background: rgb(16 14 25 / 70%);
+  background: rgb(18 26 51 / 70%);
   color: var(--muted);
   padding: 0 9px;
   font-family: var(--font-mono);
@@ -18,7 +18,7 @@
 }
 
 .vyuha-token-meter > small { color: var(--subtle); font-size: 8px; }
-.vyuha-token-meter.is-live { border-color: rgb(103 232 249 / 28%); color: var(--cyan); }
+.vyuha-token-meter.is-live { border-color: rgb(56 189 248 / 28%); color: var(--cyan); }
 .vyuha-token-meter.is-live svg { animation: vyuha-live-pulse 1.4s ease-in-out infinite; }
 
 @media (max-width: 720px) {

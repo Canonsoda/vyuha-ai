@@ -1,5 +1,13 @@
 import type { Metadata } from "next";
+import { Inter, Space_Grotesk } from "next/font/google";
 import "./globals.css";
+
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-space-grotesk",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(
@@ -7,22 +15,20 @@ export const metadata: Metadata = {
   ),
   title: "Vyuha AI — Agent Swarm Orchestrator",
   description:
-    "Watch a swarm of AI agents self-organize to solve what one agent can't: plan, delegate, validate, and synthesize — live.",
+    "Arrange a formation of AI agents around one goal: plan, delegate, validate, and synthesize — live.",
   icons: {
     icon: "/brand/vyuha-mark.svg",
     shortcut: "/brand/vyuha-mark.svg",
     apple: "/brand/vyuha-mark.svg",
   },
   openGraph: {
-    title: "Vyuha AI — Live agent swarm orchestration",
-    description: "Turn one complex goal into a live, durable, validated agent swarm.",
-    images: [{ url: "/brand/vyuha-social-preview.png", width: 1280, height: 640 }],
+    title: "Vyuha AI — Agent formations for complex goals",
+    description: "Turn one complex goal into a live, validated formation of AI agents.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Vyuha AI — Live agent swarm orchestration",
-    description: "Turn one complex goal into a live, durable, validated agent swarm.",
-    images: ["/brand/vyuha-social-preview.png"],
+    title: "Vyuha AI — Agent formations for complex goals",
+    description: "Turn one complex goal into a live, validated formation of AI agents.",
   },
 };
 
@@ -32,7 +38,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="h-full antialiased">
+    <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );

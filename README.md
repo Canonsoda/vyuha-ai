@@ -13,11 +13,6 @@
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg" alt="Contributions welcome" /></a>
 </p>
 
-
-<p align="center">
-  <img src="social-assets/vyuha-iphone-loop-4x5.gif" width="480" alt="Vyuha AI live agent swarm product walkthrough" />
-</p>
-
 Vyuha AI is a production-oriented orchestration workspace and an inspectable engineering portfolio project. A planner creates a task DAG, workers execute ready tasks in parallel, mode-aware validation can request focused revisions, and a synthesizer produces the final answer while React Flow renders every event.
 
 The system pairs a focused product experience with production-grade identity, billing, durable workflows, streaming state, distributed infrastructure, and observability.
