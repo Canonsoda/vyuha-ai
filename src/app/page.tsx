@@ -7,6 +7,7 @@ import { LiveTokenMeter } from "@/components/LiveTokenMeter";
 import { NewSwarmButton } from "@/components/NewSwarmButton";
 import { auth } from "@/lib/auth";
 import { getUserPlan } from "@/lib/billing/repository";
+import { isBillingConfigured } from "@/lib/billing/stripe";
 import { getMcpTokenStatus } from "@/lib/mcp/service";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
@@ -34,7 +35,7 @@ export default async function Home({
           <NewSwarmButton />
           <SystemStatus />
           <LiveTokenMeter />
-          <BillingControls plan={plan} />
+          <BillingControls plan={plan} billingEnabled={isBillingConfigured()} />
           <McpConnection
             initialStatus={{
               configured: mcpStatus.configured,

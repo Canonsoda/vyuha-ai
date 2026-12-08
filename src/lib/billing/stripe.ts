@@ -21,3 +21,8 @@ export function getAppUrl() {
     "",
   );
 }
+
+/** Billing is optional: without Stripe keys the app runs on the free plan only. */
+export function isBillingConfigured() {
+  return Boolean(process.env.STRIPE_SECRET_KEY?.trim() && process.env.STRIPE_PRO_PRICE_ID?.trim());
+}

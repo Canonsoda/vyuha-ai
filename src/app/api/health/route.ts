@@ -16,7 +16,8 @@ export async function GET() {
   // reported as "degraded" rather than failing the probe: the product still
   // serves runs, and an uptime check should not page for lost telemetry.
   const ready = health.ok && postgres.ok && temporal.ok;
-  const degraded = ready && !health.kafka.ok;
+  const kafkaConfigured = health.kafka.configured !== false;
+  const degraded = ready && kafkaConfigured && !health.kafka.ok;
   return Response.json(
     {
       status: ready ? (degraded ? "degraded" : "ready") : "not_ready",
@@ -26,6 +27,7 @@ export async function GET() {
         kafka: {
           ok: health.kafka.ok,
           required: false,
+          configured: kafkaConfigured,
           latencyMs: health.kafka.latencyMs,
         },
         redis: { ok: health.redis.ok, required: true, latencyMs: health.redis.latencyMs },

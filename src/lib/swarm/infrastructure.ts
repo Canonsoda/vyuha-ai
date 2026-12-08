@@ -2,6 +2,7 @@ import {
   getInfrastructureHealthCacheMs,
   getKafkaProbeTimeoutMs,
   InfrastructureConfigError,
+  isKafkaConfigured,
 } from "./config";
 import { pingKafka } from "./kafka";
 import { pingRedis } from "./redis";
@@ -10,6 +11,8 @@ export interface DependencyHealth {
   ok: boolean;
   latencyMs: number;
   error?: string;
+  /** False when an optional dependency is deliberately not set up. */
+  configured?: boolean;
 }
 
 export interface InfrastructureHealth {
@@ -69,7 +72,9 @@ export async function getInfrastructureHealth(options: { force?: boolean } = {})
   if (inFlight) return inFlight;
 
   inFlight = Promise.all([
-    checkDependency(pingKafka, getKafkaProbeTimeoutMs()),
+    isKafkaConfigured()
+      ? checkDependency(pingKafka, getKafkaProbeTimeoutMs())
+      : Promise.resolve<DependencyHealth>({ ok: false, configured: false, latencyMs: 0 }),
     checkDependency(pingRedis),
   ])
     .then(([kafka, redis]) => {

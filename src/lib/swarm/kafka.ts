@@ -1,5 +1,5 @@
 import { Kafka, logLevel, type Producer } from "kafkajs";
-import { getKafkaConfig } from "./config";
+import { getKafkaConfig, isKafkaConfigured } from "./config";
 import type { SwarmEventEnvelope } from "./session";
 
 let kafkaClient: Kafka | null = null;
@@ -49,6 +49,8 @@ function getProducer() {
 }
 
 export async function publishSwarmEvent(envelope: SwarmEventEnvelope) {
+  // Optional mirror: with no brokers configured there is nothing to publish to.
+  if (!isKafkaConfigured()) return;
   const producer = await getProducer();
   const { topic, requestTimeoutMs } = getKafkaConfig();
 

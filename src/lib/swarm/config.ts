@@ -201,3 +201,8 @@ export function getInfrastructureHealthCacheMs() {
 export function getKafkaProbeTimeoutMs() {
   return positiveInt("VYUHA_KAFKA_PROBE_TIMEOUT_MS", 3_000);
 }
+
+/** Kafka is an optional telemetry mirror; without brokers the app skips it. */
+export function isKafkaConfigured() {
+  return Boolean(process.env.KAFKA_BROKERS?.trim());
+}

@@ -29,24 +29,29 @@ function requireProductionEnv(names: string[]) {
 // but are present inside the Production build. Run idempotent release
 // migrations there before producing the deployable Next.js artifact.
 if (process.env.VERCEL_ENV === "production") {
+  // Kafka (telemetry mirror) and Stripe (billing) are optional. Once either is
+  // switched on by setting its first variable, the rest of its set is required.
+  const kafkaEnabled = Boolean(process.env.KAFKA_BROKERS?.trim());
+  const billingEnabled = Boolean(process.env.STRIPE_SECRET_KEY?.trim());
   requireProductionEnv([
     "APP_URL",
     "BETTER_AUTH_SECRET",
     "BETTER_AUTH_URL",
     "DATABASE_URL",
-    "KAFKA_BROKERS",
-    "KAFKA_PASSWORD",
-    "KAFKA_SASL_MECHANISM",
-    "KAFKA_SSL",
-    "KAFKA_SWARM_EVENTS_TOPIC",
-    "KAFKA_USERNAME",
     "OPENROUTER_API_KEY",
     "REDIS_URL",
-    "STRIPE_PRO_PRICE_ID",
-    "STRIPE_SECRET_KEY",
-    "STRIPE_WEBHOOK_SECRET",
+    ...(kafkaEnabled
+      ? [
+          "KAFKA_PASSWORD",
+          "KAFKA_SASL_MECHANISM",
+          "KAFKA_SSL",
+          "KAFKA_SWARM_EVENTS_TOPIC",
+          "KAFKA_USERNAME",
+        ]
+      : []),
+    ...(billingEnabled ? ["STRIPE_PRO_PRICE_ID", "STRIPE_WEBHOOK_SECRET"] : []),
   ]);
-  if (!["1", "true", "yes"].includes(process.env.KAFKA_SSL!.trim().toLowerCase())) {
+  if (kafkaEnabled && !["1", "true", "yes"].includes(process.env.KAFKA_SSL!.trim().toLowerCase())) {
     throw new Error("KAFKA_SSL must be enabled for Production Kafka connections.");
   }
   run("pnpm", ["db:migrate"]);

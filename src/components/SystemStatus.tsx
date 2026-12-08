@@ -6,7 +6,7 @@ import { CheckIcon, ChevronDownIcon, RadioIcon, WarningIcon } from "./ui/Icons";
 interface HealthResponse {
   status: "ready" | "degraded" | "not_ready";
   executionMode: "direct" | "temporal";
-  dependencies: Record<string, { ok: boolean; required?: boolean }>;
+  dependencies: Record<string, { ok: boolean; required?: boolean; configured?: boolean }>;
 }
 
 export function SystemStatus() {
@@ -52,7 +52,9 @@ export function SystemStatus() {
               <small>
                 {dependency.ok
                   ? "Ready"
-                  : dependency.required === false
+                  : dependency.configured === false
+                    ? "Off"
+                    : dependency.required === false
                     ? "Degraded"
                     : "Unavailable"}
               </small>

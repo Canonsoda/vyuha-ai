@@ -4,9 +4,28 @@ import { useState } from "react";
 import type { BillingPlan } from "@/lib/billing/plans";
 import { CreditCardIcon } from "./ui/Icons";
 
-export function BillingControls({ plan }: { plan: BillingPlan }) {
+export function BillingControls({
+  plan,
+  billingEnabled = true,
+}: {
+  plan: BillingPlan;
+  billingEnabled?: boolean;
+}) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+
+  // Without Stripe configured there is nothing to buy: show the plan, no button.
+  if (!billingEnabled) {
+    return (
+      <div className="vyuha-billing">
+        <span className={`vyuha-billing-button is-${plan}`} aria-label="Current plan">
+          <CreditCardIcon size={16} />
+          <span className="vyuha-plan">{plan === "pro" ? "Pro" : "Free"}</span>
+          <span className="vyuha-plan-copy">{plan === "pro" ? "100 runs/hr" : "3 runs/hr · 1 Max"}</span>
+        </span>
+      </div>
+    );
+  }
 
   async function openBilling() {
     setLoading(true);
