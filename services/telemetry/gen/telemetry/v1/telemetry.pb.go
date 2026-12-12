@@ -348,3 +348,58 @@ const file_telemetry_v1_telemetry_proto_rawDesc = "" +
 	"\x10TelemetryService\x12d\n" +
 	"\rGetRunMetrics\x12(.vyuha.telemetry.v1.GetRunMetricsRequest\x1a).vyuha.telemetry.v1.GetRunMetricsResponse\x12]\n" +
 	"\x0fStreamRunEvents\x12*.vyuha.telemetry.v1.StreamRunEventsRequest\x1a\x1c.vyuha.telemetry.v1.RunEvent0\x01BOZMgithub.com/canonsoda/vyuha-ai/services/telemetry/gen/telemetry/v1;telemetryv1b\x06proto3"
+
+var (
+	file_telemetry_v1_telemetry_proto_rawDescOnce sync.Once
+	file_telemetry_v1_telemetry_proto_rawDescData []byte
+)
+
+func file_telemetry_v1_telemetry_proto_rawDescGZIP() []byte {
+	file_telemetry_v1_telemetry_proto_rawDescOnce.Do(func() {
+		file_telemetry_v1_telemetry_proto_rawDescData = protoimpl.X.CompressGZIP(unsafe.Slice(unsafe.StringData(file_telemetry_v1_telemetry_proto_rawDesc), len(file_telemetry_v1_telemetry_proto_rawDesc)))
+	})
+	return file_telemetry_v1_telemetry_proto_rawDescData
+}
+
+var file_telemetry_v1_telemetry_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
+var file_telemetry_v1_telemetry_proto_goTypes = []any{
+	(*GetRunMetricsRequest)(nil),   // 0: vyuha.telemetry.v1.GetRunMetricsRequest
+	(*GetRunMetricsResponse)(nil),  // 1: vyuha.telemetry.v1.GetRunMetricsResponse
+	(*StreamRunEventsRequest)(nil), // 2: vyuha.telemetry.v1.StreamRunEventsRequest
+	(*RunEvent)(nil),               // 3: vyuha.telemetry.v1.RunEvent
+}
+var file_telemetry_v1_telemetry_proto_depIdxs = []int32{
+	0, // 0: vyuha.telemetry.v1.TelemetryService.GetRunMetrics:input_type -> vyuha.telemetry.v1.GetRunMetricsRequest
+	2, // 1: vyuha.telemetry.v1.TelemetryService.StreamRunEvents:input_type -> vyuha.telemetry.v1.StreamRunEventsRequest
+	1, // 2: vyuha.telemetry.v1.TelemetryService.GetRunMetrics:output_type -> vyuha.telemetry.v1.GetRunMetricsResponse
+	3, // 3: vyuha.telemetry.v1.TelemetryService.StreamRunEvents:output_type -> vyuha.telemetry.v1.RunEvent
+	2, // [2:4] is the sub-list for method output_type
+	0, // [0:2] is the sub-list for method input_type
+	0, // [0:0] is the sub-list for extension type_name
+	0, // [0:0] is the sub-list for extension extendee
+	0, // [0:0] is the sub-list for field type_name
+}
+
+func init() { file_telemetry_v1_telemetry_proto_init() }
+func file_telemetry_v1_telemetry_proto_init() {
+	if File_telemetry_v1_telemetry_proto != nil {
+		return
+	}
+	type x struct{}
+	out := protoimpl.TypeBuilder{
+		File: protoimpl.DescBuilder{
+			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
+			RawDescriptor: unsafe.Slice(unsafe.StringData(file_telemetry_v1_telemetry_proto_rawDesc), len(file_telemetry_v1_telemetry_proto_rawDesc)),
+			NumEnums:      0,
+			NumMessages:   4,
+			NumExtensions: 0,
+			NumServices:   1,
+		},
+		GoTypes:           file_telemetry_v1_telemetry_proto_goTypes,
+		DependencyIndexes: file_telemetry_v1_telemetry_proto_depIdxs,
+		MessageInfos:      file_telemetry_v1_telemetry_proto_msgTypes,
+	}.Build()
+	File_telemetry_v1_telemetry_proto = out.File
+	file_telemetry_v1_telemetry_proto_goTypes = nil
+	file_telemetry_v1_telemetry_proto_depIdxs = nil
+}
